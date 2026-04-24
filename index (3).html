@@ -1,0 +1,1098 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Les Pages Perdues — Librairie indépendante Paris</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --cream: #f7f4ef;
+    --ink: #1a1714;
+    --ink-light: #5a5450;
+    --ink-faint: #9a948e;
+    --border: rgba(26,23,20,0.12);
+    --border-mid: rgba(26,23,20,0.22);
+    --accent: #8b4513;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    background: var(--cream);
+    color: var(--ink);
+    font-size: 16px;
+    line-height: 1.7;
+    min-height: 100vh;
+  }
+
+  /* NAV */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: var(--cream);
+    border-bottom: 0.5px solid var(--border-mid);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.25rem 3rem;
+  }
+
+  .logo-wrap { display: flex; flex-direction: column; }
+
+  .logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  .logo-sub {
+    font-size: 10px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    font-weight: 300;
+    margin-top: 1px;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    font-weight: 400;
+    color: var(--ink-light);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--ink); }
+
+  /* HERO */
+  .hero {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    min-height: 52vh;
+    border-bottom: 0.5px solid var(--border-mid);
+  }
+
+  .hero-left {
+    padding: 4rem 3rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    border-right: 0.5px solid var(--border);
+  }
+
+  .hero-eyebrow {
+    font-size: 10px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    margin-bottom: 1.25rem;
+  }
+
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(32px, 5vw, 52px);
+    font-weight: 400;
+    line-height: 1.15;
+    margin-bottom: 1.5rem;
+  }
+
+  .hero-title em { font-style: italic; }
+
+  .hero-desc {
+    font-size: 18px;
+    font-weight: 300;
+    line-height: 1.85;
+    color: var(--ink-light);
+    max-width: 420px;
+  }
+
+  .hero-right {
+    padding: 3rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 2rem;
+  }
+
+  .info-block {}
+
+  .info-label {
+    font-size: 10px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    margin-bottom: 0.3rem;
+  }
+
+  .info-value {
+    font-size: 16px;
+    font-weight: 300;
+    line-height: 1.65;
+    color: var(--ink);
+  }
+
+  .info-value a {
+    color: var(--accent);
+    text-decoration: none;
+    border-bottom: 0.5px solid rgba(139,69,19,0.3);
+    transition: border-color 0.2s;
+  }
+
+  .info-value a:hover { border-color: var(--accent); }
+
+  .horaires {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 3px 16px;
+    font-size: 15px;
+    font-weight: 300;
+  }
+
+  .jour { color: var(--ink-light); }
+  .closed { color: var(--ink-faint); font-style: italic; }
+
+  .divider-h { height: 0.5px; background: var(--border); width: 100%; }
+
+  /* CATALOGUE */
+  .catalogue-header {
+    padding: 2.5rem 3rem 1.5rem;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    border-bottom: 0.5px solid var(--border);
+  }
+
+  .catalogue-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    font-weight: 400;
+  }
+
+  .catalogue-count {
+    font-size: 12px;
+    color: var(--ink-faint);
+    letter-spacing: 0.1em;
+  }
+
+  .filter-bar {
+    padding: 1rem 3rem;
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    border-bottom: 0.5px solid var(--border);
+    background: rgba(255,255,255,0.4);
+  }
+
+  .filter-btn {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 5px 16px;
+    border: 0.5px solid var(--border-mid);
+    border-radius: 2px;
+    background: transparent;
+    color: var(--ink-light);
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+
+  .filter-btn.active, .filter-btn:hover {
+    background: var(--ink);
+    color: var(--cream);
+    border-color: var(--ink);
+  }
+
+  /* BOOKS GRID */
+  .books-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  }
+
+  .book-card {
+    padding: 1.5rem;
+    border-right: 0.5px solid var(--border);
+    border-bottom: 0.5px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    transition: background 0.15s;
+    animation: fadeIn 0.3s ease both;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .book-card:hover { background: rgba(255,255,255,0.6); }
+
+  .book-cover {
+    width: 100%;
+    aspect-ratio: 2/3;
+    border-radius: 2px;
+    margin-bottom: 0.75rem;
+    position: relative;
+    overflow: hidden;
+    background: var(--cover-bg, #ede8df);
+  }
+
+  .book-cover img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 2px;
+    transition: opacity 0.3s ease;
+  }
+
+  .book-cover img.loading { opacity: 0; }
+  .book-cover img.loaded  { opacity: 1; }
+
+  .book-cover-fallback {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 0.35rem;
+    padding: 1rem 1rem 1.1rem;
+    background: linear-gradient(180deg, rgba(255,255,255,0.05) 0%, rgba(26,23,20,0.1) 100%);
+    color: rgba(26,23,20,0.75);
+    z-index: 1;
+  }
+
+  .book-cover-fallback-label {
+    font-size: 8px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: rgba(26,23,20,0.5);
+  }
+
+  .book-cover-fallback-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 15px;
+    line-height: 1.15;
+    font-style: italic;
+  }
+
+  .book-cover-fallback-author {
+    font-size: 11px;
+    line-height: 1.25;
+    color: rgba(26,23,20,0.58);
+  }
+
+  .book-cover img.loaded ~ .book-cover-fallback { display: none; }
+
+  .book-cover::after {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 5px;
+    background: rgba(26,23,20,0.1);
+    border-radius: 2px 0 0 2px;
+    z-index: 2;
+    pointer-events: none;
+  }
+
+  .badge-new {
+    display: inline-block;
+    font-size: 9px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 2px 7px;
+    border: 0.5px solid rgba(139,69,19,0.4);
+    border-radius: 1px;
+    color: var(--accent);
+    margin-left: 6px;
+  }
+
+  .book-genre {
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+  }
+
+  .book-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.35;
+    color: var(--ink);
+  }
+
+  .book-author {
+    font-size: 13px;
+    font-weight: 300;
+    font-style: italic;
+    color: var(--ink-light);
+  }
+
+  .book-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: auto;
+    padding-top: 0.75rem;
+    border-top: 0.5px solid var(--border);
+  }
+
+  .book-price {
+    font-size: 16px;
+    font-weight: 400;
+    color: var(--ink);
+  }
+
+  .btn-reserve {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 6px 12px;
+    border: 0.5px solid var(--border-mid);
+    border-radius: 2px;
+    background: transparent;
+    color: var(--ink);
+    cursor: pointer;
+    transition: all 0.15s;
+    white-space: nowrap;
+  }
+
+  .btn-reserve:hover {
+    background: var(--ink);
+    color: var(--cream);
+    border-color: var(--ink);
+  }
+
+  .btn-disabled {
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    padding: 6px 10px;
+    border: 0.5px solid var(--border);
+    border-radius: 2px;
+    color: var(--ink-faint);
+    font-style: italic;
+    cursor: default;
+  }
+
+  .out-of-stock { opacity: 0.55; }
+  .out-of-stock .book-cover { filter: grayscale(40%); }
+
+  .stock-line { margin-top: 2px; }
+
+  .stock-badge {
+    display: inline-block;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    font-weight: 400;
+    padding: 3px 8px;
+    border-radius: 2px;
+  }
+
+  .stock-ok {
+    background: rgba(80,140,90,0.1);
+    color: #3a7a46;
+    border: 0.5px solid rgba(80,140,90,0.25);
+  }
+
+  .stock-low {
+    background: rgba(180,130,30,0.1);
+    color: #8a6010;
+    border: 0.5px solid rgba(180,130,30,0.3);
+  }
+
+  .stock-critical {
+    background: rgba(192,57,43,0.1);
+    color: #c0392b;
+    border: 0.5px solid rgba(192,57,43,0.3);
+    font-weight: 500;
+  }
+
+  .stock-out {
+    background: rgba(100,100,100,0.08);
+    color: var(--ink-faint);
+    border: 0.5px solid var(--border);
+    font-style: italic;
+  }
+
+  /* MODAL */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(26,23,20,0.55);
+    z-index: 200;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    backdrop-filter: blur(2px);
+  }
+
+  .modal-overlay.open { display: flex; }
+
+  .modal {
+    background: var(--cream);
+    border: 0.5px solid var(--border-mid);
+    border-radius: 3px;
+    padding: 2.5rem;
+    max-width: 400px;
+    width: 100%;
+    animation: slideUp 0.2s ease;
+  }
+
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .modal-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 21px;
+    font-weight: 400;
+    margin-bottom: 0.2rem;
+  }
+
+  .modal-author {
+    font-size: 14px;
+    font-style: italic;
+    color: var(--ink-light);
+    margin-bottom: 1.5rem;
+  }
+
+  .modal-divider { height: 0.5px; background: var(--border); margin-bottom: 1.5rem; }
+
+  .modal-note {
+    font-size: 14px;
+    font-weight: 300;
+    color: var(--ink-light);
+    line-height: 1.7;
+    margin-bottom: 1.25rem;
+  }
+
+  .modal-form { display: flex; flex-direction: column; gap: 0.75rem; }
+
+  .modal-form input {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 15px;
+    font-weight: 300;
+    padding: 10px 14px;
+    border: 0.5px solid var(--border-mid);
+    border-radius: 2px;
+    background: rgba(255,255,255,0.6);
+    color: var(--ink);
+    outline: none;
+    transition: border-color 0.15s;
+    width: 100%;
+  }
+
+  .modal-form input:focus { border-color: var(--ink); }
+  .modal-form input.error { border-color: #c0392b; }
+
+  .modal-actions {
+    display: flex;
+    gap: 0.75rem;
+    margin-top: 1rem;
+  }
+
+  .btn-confirm {
+    flex: 1;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    padding: 12px;
+    border: none;
+    border-radius: 2px;
+    background: var(--ink);
+    color: var(--cream);
+    cursor: pointer;
+    transition: opacity 0.15s;
+  }
+
+  .btn-confirm:hover { opacity: 0.85; }
+
+  .btn-cancel {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 12px 18px;
+    border: 0.5px solid var(--border-mid);
+    border-radius: 2px;
+    background: transparent;
+    color: var(--ink-light);
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+
+  .btn-cancel:hover { background: rgba(26,23,20,0.06); }
+
+  .success-wrap {
+    text-align: center;
+    padding: 0.5rem 0 1rem;
+  }
+
+  .success-check {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: rgba(26,23,20,0.07);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    margin: 0 auto 1.25rem;
+  }
+
+  .success-wrap h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 400;
+    margin-bottom: 0.75rem;
+  }
+
+  .success-wrap p {
+    font-size: 15px;
+    font-weight: 300;
+    color: var(--ink-light);
+    line-height: 1.75;
+  }
+
+  .success-wrap .small {
+    font-size: 12px;
+    color: var(--ink-faint);
+    margin-top: 0.75rem;
+  }
+
+  /* FOOTER */
+  footer {
+    border-top: 0.5px solid var(--border-mid);
+    padding: 2.5rem 3rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 2rem;
+    flex-wrap: wrap;
+  }
+
+  .footer-brand {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-weight: 400;
+  }
+
+  .footer-sub {
+    font-size: 12px;
+    font-weight: 300;
+    color: var(--ink-faint);
+    line-height: 1.7;
+    margin-top: 0.2rem;
+  }
+
+  .footer-right {
+    font-size: 12px;
+    font-weight: 300;
+    color: var(--ink-faint);
+    text-align: right;
+    line-height: 1.7;
+  }
+
+  /* SEARCH BAR */
+  .search-bar {
+    padding: 1rem 3rem;
+    border-bottom: 0.5px solid var(--border);
+    background: rgba(255,255,255,0.5);
+  }
+
+  .search-wrap {
+    position: relative;
+    max-width: 520px;
+  }
+
+  .search-icon {
+    position: absolute;
+    left: 13px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 16px;
+    height: 16px;
+    color: var(--ink-faint);
+    pointer-events: none;
+  }
+
+  #searchInput {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 16px;
+    font-weight: 300;
+    width: 100%;
+    padding: 10px 40px 10px 38px;
+    border: 0.5px solid var(--border-mid);
+    border-radius: 3px;
+    background: rgba(255,255,255,0.7);
+    color: var(--ink);
+    outline: none;
+    transition: border-color 0.2s, background 0.2s;
+  }
+
+  #searchInput:focus {
+    border-color: var(--ink);
+    background: #fff;
+  }
+
+  #searchInput::placeholder { color: var(--ink-faint); font-style: italic; }
+
+  .search-clear {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    color: var(--ink-faint);
+    font-size: 12px;
+    cursor: pointer;
+    padding: 4px 6px;
+    border-radius: 2px;
+    display: none;
+    line-height: 1;
+    transition: color 0.15s;
+  }
+
+  .search-clear:hover { color: var(--ink); }
+  .search-clear.visible { display: block; }
+
+  .search-highlight {
+    background: rgba(180,130,30,0.18);
+    border-radius: 1px;
+    padding: 0 1px;
+  }
+
+  .no-results {
+    grid-column: 1 / -1;
+    padding: 4rem 2rem;
+    text-align: center;
+    color: var(--ink-faint);
+  }
+
+  .no-results-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 400;
+    font-style: italic;
+    margin-bottom: 0.5rem;
+    color: var(--ink-light);
+  }
+
+  .no-results-sub {
+    font-size: 14px;
+    font-weight: 300;
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { gap: 1.25rem; }
+    .nav-links a { font-size: 10px; }
+    .hero { grid-template-columns: 1fr; }
+    .hero-left { padding: 2.5rem 1.5rem; border-right: none; border-bottom: 0.5px solid var(--border); }
+    .hero-right { padding: 2rem 1.5rem; }
+    .catalogue-header { padding: 2rem 1.5rem 1rem; }
+    .search-bar { padding: 0.75rem 1.5rem; }
+    .filter-bar { padding: 0.75rem 1.5rem; }
+    .books-grid { grid-template-columns: repeat(2, 1fr); }
+    footer { padding: 2rem 1.5rem; }
+    .footer-right { text-align: left; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo-wrap">
+    <a href="#" class="logo">Les Pages Perdues</a>
+    <span class="logo-sub">Librairie indépendante · Paris</span>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#">Accueil</a></li>
+    <li><a href="#catalogue">Catalogue</a></li>
+    <li><a href="#infos">Infos pratiques</a></li>
+  </ul>
+</nav>
+
+<section class="hero" id="infos">
+  <div class="hero-left">
+    <p class="hero-eyebrow">Depuis 1987 · Quartier Latin</p>
+    <h1 class="hero-title">Une librairie<br><em>au cœur de Paris</em></h1>
+    <p class="hero-desc">Sélection soignée, conseils personnalisés et retrait en boutique disponible le jour même. Nous défendons la lecture sous toutes ses formes.</p>
+  </div>
+  <div class="hero-right">
+    <div class="info-block">
+      <p class="info-label">Adresse</p>
+      <p class="info-value">14 rue des Écoles<br>75005 Paris — Métro Maubert-Mutualité</p>
+    </div>
+    <div class="divider-h"></div>
+    <div class="info-block">
+      <p class="info-label">Contact</p>
+      <p class="info-value">
+        <a href="tel:+33143267854">01 43 26 78 54</a><br>
+        <a href="mailto:s.amzallag2007@gmail.com">s.amzallag2007@gmail.com</a>
+      </p>
+    </div>
+    <div class="divider-h"></div>
+    <div class="info-block">
+      <p class="info-label">Horaires d'ouverture</p>
+      <div class="info-value">
+        <div class="horaires">
+          <span class="jour">Lundi – Samedi</span><span>10h00 – 19h30</span>
+          <span class="jour">Dimanche</span><span class="closed">Fermé</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="catalogue-header" id="catalogue">
+  <h2 class="catalogue-title">Notre catalogue</h2>
+  <span class="catalogue-count" id="count">70 titres</span>
+</div>
+
+<div class="search-bar">
+  <div class="search-wrap">
+    <svg class="search-icon" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="8.5" cy="8.5" r="5.5" stroke="currentColor" stroke-width="1.2"/>
+      <path d="M13 13l3.5 3.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+    </svg>
+    <input
+      type="text"
+      id="searchInput"
+      placeholder="Rechercher un titre ou un auteur…"
+      oninput="handleSearch(this.value)"
+      autocomplete="off"
+    />
+    <button class="search-clear" id="searchClear" onclick="clearSearch()" title="Effacer">✕</button>
+  </div>
+</div>
+
+<div class="filter-bar">
+  <button class="filter-btn active" onclick="filterBooks('Tous', this)">Tous</button>
+  <button class="filter-btn" onclick="filterBooks('Littérature Française', this)">Litt. Française</button>
+  <button class="filter-btn" onclick="filterBooks('Roman', this)">Roman</button>
+  <button class="filter-btn" onclick="filterBooks('Policier', this)">Policier</button>
+  <button class="filter-btn" onclick="filterBooks('Thriller', this)">Thriller</button>
+  <button class="filter-btn" onclick="filterBooks('Romance', this)">Romance</button>
+  <button class="filter-btn" onclick="filterBooks('Bande Dessinée', this)">BD</button>
+  <button class="filter-btn" onclick="filterBooks('Fantasy', this)">Fantasy / SF</button>
+  <button class="filter-btn" onclick="filterBooks('Essai', this)">Essai / Récit</button>
+</div>
+
+<main class="books-grid" id="booksGrid"></main>
+
+<footer>
+  <div>
+    <div class="footer-brand">Les Pages Perdues</div>
+    <div class="footer-sub">14 rue des Écoles · 75005 Paris<br>Librairie indépendante depuis 1987</div>
+  </div>
+  <div class="footer-right">
+    Click & Collect disponible<br>Retrait sous 24h en boutique<br>Réservation valable 3 jours
+  </div>
+</footer>
+
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal">
+    <div id="modalContent"></div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<script>
+// ─── EMAILJS CONFIG ─────────────────────────────────────────────────────────
+// Après avoir créé votre compte EmailJS, remplacez ces 3 valeurs :
+const EMAILJS_PUBLIC_KEY  = '7RhVTAdoWKg_pHiM8';
+const EMAILJS_SERVICE_ID  = 'service_vrs8asj';
+const EMAILJS_TEMPLATE_LIBRAIRE  = 'template_21bsm72';
+const EMAILJS_TEMPLATE_CLIENT   = 'template_16ceq1a';
+// ─────────────────────────────────────────────────────────────────────────────
+
+emailjs.init({ publicKey: EMAILJS_PUBLIC_KEY });
+
+const LIBRAIRE_EMAIL = 's.amzallag2007@gmail.com';
+
+const books = [
+  { id:"L001", title:"La Maison vide", author:"Laurent Mauvignier", genre:"Littérature Française", price:25, stock:5, color:"#ede8df", isbn:"9782707347817" },
+  { id:"L002", title:"Mon vrai nom est Elisabeth", author:"Adèle Yon", genre:"Littérature Française", price:21, stock:13, color:"#e4ecee", isbn:"9782072999772" },
+  { id:"L003", title:"Un animal sauvage", author:"Joël Dicker", genre:"Policier", price:23, stock:7, color:"#eae6f0", isbn:"9782889721269" },
+  { id:"L004", title:"Quelqu'un d'autre", author:"Guillaume Musso", genre:"Roman", price:22.9, stock:3, color:"#f0ebe4", isbn:"9782383580355" },
+  { id:"L005", title:"Le Crime du paradis", author:"Guillaume Musso", genre:"Roman", price:22.9, stock:20, color:"#e8f0e4", isbn:"9782383580997" },
+  { id:"L006", title:"Tata", author:"Valérie Perrin", genre:"Littérature Française", price:22, stock:1, color:"#f0e4e4", isbn:"9782226489579" },
+  { id:"L007", title:"Un avenir radieux", author:"Pierre Lemaitre", genre:"Littérature Française", price:10.9, stock:12, color:"#eae4f0", isbn:"9782253240976" },
+  { id:"L008", title:"Tant mieux", author:"Amélie Nothomb", genre:"Littérature Française", price:19.9, stock:20, color:"#eef0e4", isbn:"9782226480736" },
+  { id:"L009", title:"Zem", author:"Laurent Gaudé", genre:"Fantasy", price:22, stock:14, color:"#f0ede4", isbn:"9782330189464" },
+  { id:"L010", title:"La nuit au coeur", author:"Nathacha Appanah", genre:"Littérature Française", price:21, stock:2, color:"#e4f0ee", isbn:"9782072981951" },
+  { id:"L011", title:"Je suis drôle", author:"David Foenkinos", genre:"Littérature Française", price:20, stock:16, color:"#ede8df", isbn:"9782072997204" },
+  { id:"L012", title:"Le pays des autres - Tome 3", author:"Leïla Slimani", genre:"Littérature Française", price:10, stock:8, color:"#e4ecee", isbn:"9782072987786" },
+  { id:"L013", title:"Tu m'avais promis", author:"Maud Ankaoua", genre:"Essai / Récit", price:20.9, stock:4, color:"#eae6f0", isbn:"9782081520783" },
+  { id:"L014", title:"Une unique lueur", author:"Fred Vargas", genre:"Policier", price:23, stock:8, color:"#f0ebe4", isbn:"9782709672313" },
+  { id:"L015", title:"H", author:"Bernard Minier", genre:"Policier", price:22.9, stock:15, color:"#e8f0e4", isbn:"9782709672177" },
+  { id:"L016", title:"Ruptures", author:"Bernard Minier", genre:"Policier", price:22.9, stock:19, color:"#f0e4e4", isbn:"9782709672337" },
+  { id:"L017", title:"La Fugue", author:"Aurélie Valognes", genre:"Roman", price:8.7, stock:4, color:"#eae4f0", isbn:"9782253258476" },
+  { id:"L018", title:"Le Prieur de Bethléem", author:"Yasmina Khadra", genre:"Littérature Française", price:21, stock:13, color:"#eef0e4", isbn:"9782702165966" },
+  { id:"L019", title:"La Femme de ménage", author:"Freida McFadden", genre:"Thriller", price:8.4, stock:20, color:"#f0ede4", isbn:"9782290232408" },
+  { id:"L020", title:"La Psy", author:"Freida McFadden", genre:"Thriller", price:10, stock:4, color:"#e4f0ee", isbn:"9782290232422" },
+  { id:"L021", title:"Triste tigre", author:"Neige Sinno", genre:"Essai / Récit", price:20, stock:0, color:"#ede8df", isbn:"9782755650280" },
+  { id:"L022", title:"Le mage du Kremlin", author:"Giuliano Da Empoli", genre:"Littérature Française", price:20, stock:20, color:"#e4ecee", isbn:"9782070200528" },
+  { id:"L023", title:"Mortelle Adèle - Tome 22", author:"Mr Tan & Miss Prickly", genre:"Bande Dessinée", price:11.5, stock:8, color:"#eae6f0", isbn:"9782747083034" },
+  { id:"L024", title:"Blake & Mortimer - Tome 31", author:"Yves Sente", genre:"Bande Dessinée", price:17.5, stock:12, color:"#f0ebe4", isbn:"9782870971017" },
+  { id:"L025", title:"Tout le bleu du ciel", author:"Mélissa Da Costa", genre:"Roman", price:8.9, stock:13, color:"#e8f0e4", isbn:"9782253104681" },
+  { id:"L026", title:"Les Femmes du bout du monde", author:"Mélissa Da Costa", genre:"Roman", price:9.2, stock:14, color:"#f0e4e4", isbn:"9782253260356" },
+  { id:"L027", title:"Une belle vie", author:"Virginie Grimaldi", genre:"Roman", price:8.7, stock:17, color:"#eae4f0", isbn:"9782253259398" },
+  { id:"L028", title:"D'autres printemps", author:"Virginie Grimaldi", genre:"Roman", price:20.9, stock:13, color:"#eef0e4", isbn:"9782226490032" },
+  { id:"L029", title:"Que la mort nous frôle", author:"Michel Bussi", genre:"Policier", price:22.9, stock:2, color:"#f0ede4", isbn:"9782226491572" },
+  { id:"L030", title:"Mon coeur a déménagé", author:"Michel Bussi", genre:"Policier", price:22.9, stock:18, color:"#e4f0ee", isbn:"9782226468574" },
+  { id:"L031", title:"Holly", author:"Stephen King", genre:"Thriller", price:24.9, stock:12, color:"#ede8df", isbn:"9782226476821" },
+  { id:"L032", title:"L'Enfant de la Mer", author:"Pierre Lemaitre", genre:"Littérature Française", price:24, stock:2, color:"#e4ecee", isbn:"9782226490049" },
+  { id:"L033", title:"Les forces", author:"Laura Vazquez", genre:"Roman", price:19, stock:12, color:"#eae6f0", isbn:"9782702185834" },
+  { id:"L034", title:"Bleus, Blancs, Rouges", author:"Benjamin Dierstein", genre:"Policier", price:23, stock:2, color:"#f0ebe4", isbn:"9782709672382" },
+  { id:"L035", title:"Le monde est fatigué", author:"Joseph Incardona", genre:"Thriller", price:21, stock:10, color:"#e8f0e4", isbn:"9782889720156" },
+  { id:"L036", title:"Oser sortir et crier", author:"Fabienne Périneau", genre:"Littérature Française", price:19.5, stock:16, color:"#f0e4e4", isbn:"9782221261170" },
+  { id:"L037", title:"Le fruit le plus rare", author:"Gaëlle Bélem", genre:"Littérature Française", price:20, stock:6, color:"#eae4f0", isbn:"9782370735652" },
+  { id:"L038", title:"Nul ennemi comme un frère", author:"Frédéric Paulin", genre:"Policier", price:21, stock:12, color:"#eef0e4", isbn:"9782743661946" },
+  { id:"L039", title:"Un perdant magnifique", author:"Florence Seyvos", genre:"Littérature Française", price:19, stock:12, color:"#f0ede4", isbn:"9782370735669" },
+  { id:"L040", title:"Prisonnier du rêve écarlate", author:"Andreï Makine", genre:"Littérature Française", price:20, stock:10, color:"#e4f0ee", isbn:"9782367628011" },
+  { id:"L041", title:"Les essaims", author:"Chloé Chevalier", genre:"Fantasy", price:18, stock:4, color:"#ede8df", isbn:"9782330189471" },
+  { id:"L042", title:"Mélancolie des confins", author:"Mathias Enard", genre:"Essai / Récit", price:22, stock:1, color:"#e4ecee", isbn:"9782330189488" },
+  { id:"L043", title:"Kosigan", author:"Fabien Cerutti", genre:"Fantasy", price:21, stock:3, color:"#eae6f0", isbn:"9782290390504" },
+  { id:"L044", title:"La Saison des bêtises", author:"Mathilde Henzelin", genre:"Littérature Française", price:19, stock:5, color:"#f0ebe4", isbn:"9782070466450" },
+  { id:"L045", title:"Amours manquées", author:"Susie Boyt", genre:"Roman", price:22, stock:11, color:"#e8f0e4", isbn:"9782072999789" },
+  { id:"L046", title:"L'accident", author:"Jean-Paul Kauffmann", genre:"Essai / Récit", price:20, stock:0, color:"#f0e4e4", isbn:"9782072999796" },
+  { id:"L047", title:"Le Nid du coucou", author:"Camilla Läckberg", genre:"Policier", price:23, stock:8, color:"#eae4f0", isbn:"9782743667689" },
+  { id:"L048", title:"La fille qui venait la nuit", author:"Nelle Lamarr", genre:"Thriller", price:21, stock:2, color:"#eef0e4", isbn:"9782702185841" },
+  { id:"L049", title:"Villa Gloria", author:"Serena Giuliano", genre:"Roman", price:18.9, stock:14, color:"#f0ede4", isbn:"9782290390511" },
+  { id:"L050", title:"Volare", author:"Serena Giuliano", genre:"Roman", price:18.9, stock:18, color:"#e4f0ee", isbn:"9782290390528" },
+  { id:"L051", title:"Kings Of Sin - L'Envie", author:"Ana Huang", genre:"Romance", price:20, stock:19, color:"#ede8df", isbn:"9782017235729" },
+  { id:"L052", title:"La Révolte de la reine", author:"Morgane Moncomble", genre:"Romance", price:19, stock:18, color:"#e4ecee", isbn:"9782017235736" },
+  { id:"L053", title:"Tant que le café est encore chaud", author:"Toshikazu Kawaguchi", genre:"Roman", price:18, stock:12, color:"#eae6f0", isbn:"9782266306676" },
+  { id:"L054", title:"Les coeurs sont faits pour être brisés", author:"Tatiana de Rosnay", genre:"Roman", price:21.9, stock:8, color:"#f0ebe4", isbn:"9782226490056" },
+  { id:"L055", title:"Nous qui avons connu Solange", author:"Marie Vareille", genre:"Roman", price:22, stock:2, color:"#e8f0e4", isbn:"9782290232439" },
+  { id:"L056", title:"Juste après Dieu, il y a papa", author:"Eric-Emmanuel Schmitt", genre:"Essai / Récit", price:19.9, stock:9, color:"#f0e4e4", isbn:"9782226490063" },
+  { id:"L057", title:"L'émerveillement", author:"Aurélie Valognes", genre:"Roman", price:20.9, stock:8, color:"#eae4f0", isbn:"9782226490070" },
+  { id:"L058", title:"Spécimen", author:"Pauline Clavière", genre:"Littérature Française", price:24, stock:12, color:"#eef0e4", isbn:"9782072999802" },
+  { id:"L059", title:"Les âmes folles", author:"Géraldine Dalban-Moreynas", genre:"Littérature Française", price:20, stock:14, color:"#f0ede4", isbn:"9782072999819" },
+  { id:"L060", title:"Petite sale", author:"Louise Mey", genre:"Policier", price:8.9, stock:7, color:"#e4f0ee", isbn:"9782290232446" },
+  { id:"L061", title:"The Old Man", author:"Thomas Perry", genre:"Thriller", price:22, stock:10, color:"#ede8df", isbn:"9782226490087" },
+  { id:"L062", title:"Le Chant maléfique", author:"Eric Fouassier", genre:"Policier", price:21.9, stock:14, color:"#e4ecee", isbn:"9782226490094" },
+  { id:"L063", title:"Comment j'ai retrouvé Xavier Dupont de Ligonnès", author:"Romain Puértolas", genre:"Roman", price:19.9, stock:10, color:"#eae6f0", isbn:"9782226490100" },
+  { id:"L064", title:"Les Parias", author:"Arnaldur Indridason", genre:"Policier", price:22.5, stock:18, color:"#f0ebe4", isbn:"9782264079367" },
+  { id:"L065", title:"L'Eté d'avant", author:"Lisa Gardner", genre:"Thriller", price:22.9, stock:12, color:"#e8f0e4", isbn:"9782226490117" },
+  { id:"L066", title:"Le Roi du silence", author:"Claire Favan", genre:"Thriller", price:20.9, stock:14, color:"#f0e4e4", isbn:"9782226490124" },
+  { id:"L067", title:"La Conjuration de Dante", author:"Fabrice Papillon", genre:"Thriller", price:22.9, stock:12, color:"#eae4f0", isbn:"9782226490131" },
+  { id:"L068", title:"Noir comme l'orage", author:"Sonja Delzongle", genre:"Thriller", price:22.9, stock:1, color:"#eef0e4", isbn:"9782226490148" },
+  { id:"L069", title:"Un outrage mortel", author:"Louise Penny", genre:"Policier", price:10.5, stock:6, color:"#f0ede4", isbn:"9782290232453" },
+  { id:"L070", title:"Et chaque fois, mourir un peu", author:"Karine Giebel", genre:"Thriller", price:22, stock:20, color:"#e4f0ee", isbn:"9782226490155" },
+];
+
+
+// ── COUVERTURES ─────────────────────────────────────────────────────────────
+// On utilise Open Library par ISBN (URL directe, pas de fetch, marche partout)
+// Fallback : Google Books par ISBN, puis SVG généré localement
+
+const booksById = new Map(books.map(book => [book.id, book]));
+
+function coverUrl(book) {
+  if (book.isbn) {
+    return `https://covers.openlibrary.org/b/isbn/${book.isbn}-L.jpg`;
+  }
+  return null;
+}
+
+function coverHtml(b) {
+  const url = coverUrl(b);
+  const imgTag = url
+    ? `<img src="${url}" class="loading" loading="lazy" alt="Couverture de ${b.title}"
+         onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"
+         onload="this.classList.remove('loading');this.classList.add('loaded')" />`
+    : '';
+  return `<div class="book-cover" style="--cover-bg:${b.color}">
+    ${imgTag}
+    <div class="book-cover-fallback" style="${url ? 'display:none' : 'display:flex'}">
+      <span class="book-cover-fallback-label">${b.genre}</span>
+      <span class="book-cover-fallback-title">${b.title}</span>
+      <span class="book-cover-fallback-author">${b.author}</span>
+    </div>
+  </div>`;
+}
+
+function loadCovers() {} // no-op, images load natively via src
+
+function renderBooks() {
+  const grid = document.getElementById('booksGrid');
+  let filtered;
+
+  if (searchQuery) {
+    const q = searchQuery.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    filtered = books.filter(b => {
+      const title  = b.title.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+      const author = b.author.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+      return title.includes(q) || author.includes(q);
+    });
+  } else if (currentFilter === 'Tous') {
+    filtered = books;
+  } else {
+    const allowed = GENRE_MAP[currentFilter] || [currentFilter];
+    filtered = books.filter(b => allowed.some(g => b.genre.includes(g) || g.includes(b.genre)));
+  }
+
+  const n = filtered.length;
+  document.getElementById('count').textContent = n + ' titre' + (n > 1 ? 's' : '');
+
+  if (n === 0) {
+    grid.innerHTML = `<div class="no-results">
+      <div class="no-results-title">« ${searchQuery} »</div>
+      <div class="no-results-sub">Aucun livre trouvé dans notre catalogue.<br>N'hésitez pas à nous appeler au 01 43 26 78 54.</div>
+    </div>`;
+    return;
+  }
+
+  grid.innerHTML = filtered.map((b, i) => {
+    const outOfStock = b.stock === 0;
+    const displayTitle  = highlight(b.title,  searchQuery);
+    const displayAuthor = highlight(b.author, searchQuery);
+    return `
+    <div class="book-card${outOfStock ? ' out-of-stock' : ''}" style="animation-delay:${Math.min(i,20) * 30}ms">
+      ${coverHtml(b)}
+      <div class="book-genre">${b.genre}</div>
+      <div class="book-title">${displayTitle}</div>
+      <div class="book-author">${displayAuthor}</div>
+      <div class="stock-line">${stockBadge(b.stock)}</div>
+      <div class="book-footer">
+        <div class="book-price">${b.price.toFixed(2)} €</div>
+        ${outOfStock
+          ? `<span class="btn-reserve btn-disabled">Indisponible</span>`
+          : `<button class="btn-reserve" onclick='openModal(${JSON.stringify(b).replace(/'/g,"&#39;")})'>Réserver</button>`
+        }
+      </div>
+    </div>
+  `}).join('');
+  setTimeout(loadCovers, 50);
+}
+
+function openModal(book) {
+  document.getElementById('modalContent').innerHTML = `
+    <div class="modal-title">${book.title}</div>
+    <div class="modal-author">${book.author}</div>
+    <div class="modal-divider"></div>
+    <p class="modal-note">Réservez cet ouvrage en click &amp; collect. Il vous sera mis de côté pendant <strong>3 jours</strong>, sans avance de frais.</p>
+    <div class="modal-form">
+      <input type="text" id="ccName" placeholder="Votre prénom et nom *" />
+      <input type="email" id="ccEmail" placeholder="Votre adresse e-mail *" />
+      <input type="tel" id="ccPhone" placeholder="Téléphone (optionnel)" />
+    </div>
+    <div class="modal-actions">
+      <button class="btn-cancel" onclick="closeModal()">Annuler</button>
+      <button class="btn-confirm" onclick='confirmReservation(${JSON.stringify(book).replace(/'/g,"&#39;")})'>Confirmer la réservation</button>
+    </div>
+  `;
+  document.getElementById('modalOverlay').classList.add('open');
+}
+
+async function confirmReservation(book) {
+  const name  = document.getElementById('ccName').value.trim();
+  const email = document.getElementById('ccEmail').value.trim();
+  const phone = document.getElementById('ccPhone').value.trim();
+  let ok = true;
+  if (!name)  { document.getElementById('ccName').classList.add('error');  ok = false; }
+  else          document.getElementById('ccName').classList.remove('error');
+  if (!email || !email.includes('@')) { document.getElementById('ccEmail').classList.add('error'); ok = false; }
+  else          document.getElementById('ccEmail').classList.remove('error');
+  if (!ok) return;
+
+  // Bouton en chargement
+  const btn = document.querySelector('.btn-confirm');
+  if (btn) { btn.textContent = 'Envoi en cours…'; btn.disabled = true; }
+
+  const now = new Date().toLocaleString('fr-FR', { dateStyle: 'full', timeStyle: 'short' });
+
+  const commonParams = {
+    book_title:  book.title,
+    book_author: book.author,
+    book_price:  book.price.toFixed(2) + ' €',
+    client_name:  name,
+    client_email: email,
+    client_phone: phone || 'Non renseigné',
+    reservation_date: now,
+    libraire_email: LIBRAIRE_EMAIL,
+  };
+
+  try {
+    // Email 1 → libraire (notification)
+    await emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_LIBRAIRE, {
+      ...commonParams,
+      to_email: LIBRAIRE_EMAIL,
+      to_name:  'Les Pages Perdues',
+    });
+
+    // Email 2 → client (confirmation)
+    await emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_CLIENT, {
+      ...commonParams,
+      to_email: email,
+      to_name:  name,
+    });
+
+    // Succès
+    document.getElementById('modalContent').innerHTML = `
+      <div class="success-wrap">
+        <div class="success-check">✓</div>
+        <h3>Réservation confirmée !</h3>
+        <p><em>${book.title}</em> est réservé pour <strong>${name}</strong>.<br>Un e-mail de confirmation a été envoyé à <strong>${email}</strong>.</p>
+        <p class="small">Retrait disponible dans les 24h · Réservation valable 3 jours<br>Les Pages Perdues — 14 rue des Écoles, 75005 Paris</p>
+      </div>
+      <div style="text-align:center;margin-top:1.5rem;">
+        <button class="btn-cancel" onclick="closeModal()">Fermer</button>
+      </div>
+    `;
+  } catch (err) {
+    // Erreur EmailJS (clés non configurées, etc.)
+    document.getElementById('modalContent').innerHTML = `
+      <div class="success-wrap">
+        <div class="success-check" style="background:rgba(192,57,43,0.1);color:#c0392b;">!</div>
+        <h3>Erreur d'envoi</h3>
+        <p style="color:var(--ink-light)">La réservation n'a pas pu être envoyée.<br>Veuillez appeler directement la librairie au <strong>01 43 26 78 54</strong>.</p>
+        <p class="small">Détail : ${err.text || err.message || JSON.stringify(err)}</p>
+      </div>
+      <div style="text-align:center;margin-top:1.5rem;">
+        <button class="btn-cancel" onclick="closeModal()">Fermer</button>
+      </div>
+    `;
+  }
+}
+
+function closeModal() {
+  document.getElementById('modalOverlay').classList.remove('open');
+}
+
+document.getElementById('modalOverlay').addEventListener('click', function(e) {
+  if (e.target === this) closeModal();
+});
+
+renderBooks();
+</script>
+</body>
+</html>
